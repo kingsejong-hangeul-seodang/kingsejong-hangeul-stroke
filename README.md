@@ -1,9 +1,9 @@
-# Hangul Stroke Data
+# Hangeul Stroke Data
 
-Stroke order, direction and shape for all **11,172 Hangul syllables** and **51 jamo**, stored as point coordinates.
+Stroke order, direction and shape for all **11,172 Hangeul syllables** and **51 jamo**, stored as point coordinates.
 Useful for handwriting stroke-order checking, writing practice apps, stroke animations and more.
 
-Made by team King Sejong Hangul Seodang with the stroke extractor of our
+Made by team King Sejong Hangeul Seodang with the stroke extractor of our
 [correction engine](https://github.com/kingsejong-hangeul-seodang/Python-correction-engine),
 which traces stroke centerlines from a font and assembles every syllable.
 
@@ -15,7 +15,7 @@ which traces stroke centerlines from a font and assembles every syllable.
 
 | File | Contents |
 |---|---|
-| `hangul_strokes.json` | Stroke data (about 68 MB) |
+| `hangeul_strokes.json` | Stroke data (about 68 MB) |
 | `preview.png` | A few characters drawn from the data |
 | `LICENSE` | SIL Open Font License 1.1 |
 
@@ -41,7 +41,7 @@ Each character maps to a list of strokes.
 | `role` | Position of the jamo: `cho` initial consonant, `jung` vowel, `jong` final consonant |
 | `points` | Points along the stroke as `[x, y]`, with the character cell scaled to 0–1 (x grows to the right, y grows downward). The point order is the writing direction |
 
-- Characters: all 11,172 precomposed Hangul syllables (가–힣) + 51 standalone jamo (ㄱ–ㅎ, ㅏ–ㅣ, double and compound jamo)
+- Characters: all 11,172 precomposed Hangeul syllables (가–힣) + 51 standalone jamo (ㄱ–ㅎ, ㅏ–ㅣ, double and compound jamo)
 - About 32 points per stroke on average
 
 ## Usage
@@ -49,7 +49,7 @@ Each character maps to a list of strokes.
 ```python
 import json
 
-with open("hangul_strokes.json", encoding="utf-8") as f:
+with open("hangeul_strokes.json", encoding="utf-8") as f:
     strokes = json.load(f)
 
 for s in strokes["한"]:
@@ -74,7 +74,7 @@ A closed stroke such as the circle of ㅇ/ㅎ starts and ends at the same point.
 2. Attach the standard stroke order and direction to each jamo.
 3. Place the jamo into their boxes to assemble all 11,172 syllables (boxes measured on the font's 2,350 common syllables are reused for the rest).
 
-The data is extracted automatically, so strokes may be slightly off in some characters. Please open an issue if you find one.
+The data is mostly extracted automatically (with some hand fixes), so strokes may be slightly off in some characters. Please open an issue if you find one.
 
 ### Reproduce
 
@@ -82,7 +82,7 @@ The data is extracted automatically, so strokes may be slightly off in some char
 |---|---|
 | Font | Noto Sans KR variable font, version 2.004, from [google/fonts](https://github.com/google/fonts/tree/main/ofl/notosanskr) (`NotoSansKR[wght].ttf`), instanced at `wght=300` |
 | Extractor | [Python-correction-engine](https://github.com/kingsejong-hangeul-seodang/Python-correction-engine) commit `7225ccd` (`app/core/stroke_vectorizer/`) |
-| Manual fixes | None (unlike the engine's own data, no strokes were adjusted by hand) |
+| Manual fixes | Some jamo strokes (mainly ㅂ, ㅀ, ㅒ, ㅝ, ㄽ, ㅆ) were adjusted by hand with the extractor's editor (`app/core/stroke_vectorizer/editor.py`), so running the commands below gives slightly different data |
 
 ```bash
 # 1. Make the Light (wght 300) instance of the variable font
@@ -92,7 +92,7 @@ instancer.instantiateVariableFont(TTFont('NotoSansKR[wght].ttf'), {'wght': 300})
 # 2. In the correction engine repo: extract jamo and boxes, then assemble all syllables
 python -m app.core.stroke_vectorizer.extract --font NotoSansKR-Light
 python -m app.core.stroke_vectorizer.compose --all --font NotoSansKR-Light
-# → data/extracted/NotoSansKR-Light/composed_all.json (= hangul_strokes.json)
+# → data/extracted/NotoSansKR-Light/composed_all.json (= hangeul_strokes.json)
 ```
 
 ## License
