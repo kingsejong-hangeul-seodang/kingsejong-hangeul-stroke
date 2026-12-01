@@ -1,26 +1,27 @@
-# 한글 획 데이터 (Hangul Stroke Data)
+# Hangul Stroke Data
 
-한글 11,172자와 자모 51개의 **획 순서·방향·모양**을 점 좌표로 담은 데이터입니다.
-손글씨 획순 판정, 글씨 쓰기 연습 앱, 획 애니메이션 등에 쓸 수 있습니다.
+Stroke order, direction and shape for all **11,172 Hangul syllables** and **51 jamo**, stored as point coordinates.
+Useful for handwriting stroke-order checking, writing practice apps, stroke animations and more.
 
-킹세종 한글 서당 팀의 [교정 엔진](https://github.com/kingsejong-hangeul-seodang/Python-correction-engine)이
-글꼴에서 획 중심선을 뽑아 조립하는 방식으로 만들었습니다.
+Made by team King Sejong Hangul Seodang with the stroke extractor of our
+[correction engine](https://github.com/kingsejong-hangeul-seodang/Python-correction-engine),
+which traces stroke centerlines from a font and assembles every syllable.
 
-![미리보기](preview.png)
+![Preview](preview.png)
 
-*숫자 = 쓰는 순서, 동그라미 = 획 시작점*
+*Numbers = stroke order, circles = stroke start points*
 
-## 파일
+## Files
 
-| 파일 | 내용 |
+| File | Contents |
 |---|---|
-| `hangul_strokes.json` | 획 데이터 (약 68MB) |
-| `preview.png` | 몇 글자를 그린 그림 |
+| `hangul_strokes.json` | Stroke data (about 68 MB) |
+| `preview.png` | A few characters drawn from the data |
 | `LICENSE` | SIL Open Font License 1.1 |
 
-## 형식
+## Format
 
-글자 하나 → 획 목록입니다.
+Each character maps to a list of strokes.
 
 ```json
 {
@@ -33,28 +34,28 @@
 }
 ```
 
-| 필드 | 뜻 |
+| Field | Meaning |
 |---|---|
-| `order` | 쓰는 순서 (1부터) |
-| `jamo` | 이 획이 속한 자모 |
-| `role` | 자모 자리: `cho` 초성, `jung` 중성, `jong` 종성 |
-| `points` | 획을 따라가는 점 `[x, y]`. 글자 칸을 0~1로 본 좌표이고 (x는 오른쪽, y는 아래로 커짐), 점 순서가 곧 쓰는 방향 |
+| `order` | Stroke order (starts at 1) |
+| `jamo` | The jamo this stroke belongs to |
+| `role` | Position of the jamo: `cho` initial consonant, `jung` vowel, `jong` final consonant |
+| `points` | Points along the stroke as `[x, y]`, with the character cell scaled to 0–1 (x grows to the right, y grows downward). The point order is the writing direction |
 
-- 글자: 한글 완성형 음절 11,172자 (가~힣) + 자모 단독 51개 (ㄱ~ㅎ, ㅏ~ㅣ, 겹자모)
-- 획 하나에 점은 평균 32개
+- Characters: all 11,172 precomposed Hangul syllables (가–힣) + 51 standalone jamo (ㄱ–ㅎ, ㅏ–ㅣ, double and compound jamo)
+- About 32 points per stroke on average
 
-## 만든 방법
+## How it was made
 
-1. 글꼴 **Noto Sans KR** (Light, 굵기 300)에서 자모 모양과 자모가 놓이는 자리를 뽑습니다 (글자 윤곽 → 획 중심선).
-2. 자모마다 정해진 획순·방향을 붙입니다.
-3. 자모를 자리에 맞춰 넣어 11,172자를 모두 조립합니다 (글꼴 기본 2,350자에서 잰 자리를 나머지 글자에도 씀).
+1. Extract the shape of each jamo and the box where it sits from the font **Noto Sans KR** (Light, weight 300), tracing glyph outlines into stroke centerlines.
+2. Attach the standard stroke order and direction to each jamo.
+3. Place the jamo into their boxes to assemble all 11,172 syllables (boxes measured on the font's 2,350 common syllables are reused for the rest).
 
-자동으로 뽑은 데이터라 일부 글자는 획 위치가 조금 어긋날 수 있습니다. 발견하면 이슈로 알려 주세요.
+The data is extracted automatically, so strokes may be slightly off in some characters. Please open an issue if you find one.
 
-## 라이선스
+## License
 
 [SIL Open Font License 1.1](LICENSE)
 
-이 데이터는 Noto Sans KR(OFL 1.1)에서 만든 것이라 같은 라이선스로 공개합니다.
-자유롭게 쓰고, 고치고, 다시 배포할 수 있습니다 (상업적 이용 포함).
-단, 데이터만 따로 판매할 수는 없고, 고쳐서 배포할 때도 OFL을 유지해야 합니다.
+The data is derived from Noto Sans KR (OFL 1.1), so it is released under the same license.
+You may use, modify and redistribute it freely, including commercially.
+However, the data may not be sold by itself, and modified versions must stay under the OFL.
