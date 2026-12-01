@@ -44,6 +44,30 @@ Each character maps to a list of strokes.
 - Characters: all 11,172 precomposed Hangul syllables (가–힣) + 51 standalone jamo (ㄱ–ㅎ, ㅏ–ㅣ, double and compound jamo)
 - About 32 points per stroke on average
 
+## Usage
+
+```python
+import json
+
+with open("hangul_strokes.json", encoding="utf-8") as f:
+    strokes = json.load(f)
+
+for s in strokes["한"]:
+    start, end = s["points"][0], s["points"][-1]
+    print(s["order"], s["jamo"], s["role"], "start", start, "end", end)
+```
+
+```
+1 ㅎ cho start [0.3222, 0.0781] end [0.3222, 0.1797]
+2 ㅎ cho start [0.0781, 0.1856] end [0.5684, 0.1856]
+3 ㅎ cho start [0.3025, 0.2872] end [0.3025, 0.2872]
+4 ㅏ jung start [0.7148, 0.082] end [0.7148, 0.5469]
+5 ㅏ jung start [0.7188, 0.3125] end [0.8594, 0.3125]
+6 ㄴ jong start [0.2503, 0.6797] end [0.793, 0.9062]
+```
+
+A closed stroke such as the circle of ㅇ/ㅎ starts and ends at the same point.
+
 ## How it was made
 
 1. Extract the shape of each jamo and the box where it sits from the font **Noto Sans KR** (Light, weight 300), tracing glyph outlines into stroke centerlines.
@@ -51,6 +75,25 @@ Each character maps to a list of strokes.
 3. Place the jamo into their boxes to assemble all 11,172 syllables (boxes measured on the font's 2,350 common syllables are reused for the rest).
 
 The data is extracted automatically, so strokes may be slightly off in some characters. Please open an issue if you find one.
+
+### Reproduce
+
+| Item | Value |
+|---|---|
+| Font | Noto Sans KR variable font, version 2.004, from [google/fonts](https://github.com/google/fonts/tree/main/ofl/notosanskr) (`NotoSansKR[wght].ttf`), instanced at `wght=300` |
+| Extractor | [Python-correction-engine](https://github.com/kingsejong-hangeul-seodang/Python-correction-engine) commit `7225ccd` (`app/core/stroke_vectorizer/`) |
+| Manual fixes | None (unlike the engine's own data, no strokes were adjusted by hand) |
+
+```bash
+# 1. Make the Light (wght 300) instance of the variable font
+python -c "from fontTools.ttLib import TTFont; from fontTools.varLib import instancer; \
+instancer.instantiateVariableFont(TTFont('NotoSansKR[wght].ttf'), {'wght': 300}).save('data/fonts/NotoSansKR-Light.ttf')"
+
+# 2. In the correction engine repo: extract jamo and boxes, then assemble all syllables
+python -m app.core.stroke_vectorizer.extract --font NotoSansKR-Light
+python -m app.core.stroke_vectorizer.compose --all --font NotoSansKR-Light
+# → data/extracted/NotoSansKR-Light/composed_all.json (= hangul_strokes.json)
+```
 
 ## License
 
